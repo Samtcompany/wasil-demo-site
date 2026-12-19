@@ -1,4 +1,15 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>(function(){var H="74211fc8df79e53577468907d237bd4e2775433b1fe2c095f5ca8fe99c31a5ee",K="wasel_demo_ok";try{if(sessionStorage.getItem(K)===H)return}catch(e){}
+var d=document.documentElement;d.style.overflow="hidden";
+var o=document.createElement("div");o.id="gate";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","رمز الدخول");
+o.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#0f1720;color:#f3efe6;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif";
+o.innerHTML='<form style="width:100%;max-width:360px;display:grid;gap:12px;text-align:center" dir="rtl"><div style="font-size:22px;font-weight:800">واصل هب</div><div style="font-size:14px;opacity:.85">نسخة عرض خاصة. أدخل رمز الدخول المرسل إليك.<br><span dir="ltr" style="font-size:12px;opacity:.7">Private demo. Enter the access code you received.</span></div><input id="gc" type="password" autocomplete="off" aria-label="رمز الدخول" style="min-height:44px;border-radius:8px;border:1px solid #5b6776;background:#1b2531;color:#fff;padding:0 12px;font-size:16px;text-align:center" dir="ltr"><button type="submit" style="min-height:44px;border-radius:8px;border:0;background:#f5a623;color:#1a1200;font-weight:800;font-size:16px;cursor:pointer">دخول</button><div id="ge" role="alert" style="min-height:20px;color:#ff9b9b;font-size:13px"></div></form>';
+function add(){document.body.appendChild(o);setTimeout(function(){var i=document.getElementById("gc");i&&i.focus()},50)}
+document.body?add():document.addEventListener("DOMContentLoaded",add);
+o.addEventListener("submit",function(ev){ev.preventDefault();var v=document.getElementById("gc").value.trim().toLowerCase();
+if(!window.crypto||!crypto.subtle){document.getElementById("ge").textContent="المتصفح لا يدعم التحقق";return}
+crypto.subtle.digest("SHA-256",new TextEncoder().encode("wasel-demo:"+v)).then(function(b){var x=Array.from(new Uint8Array(b)).map(function(n){return n.toString(16).padStart(2,"0")}).join("");
+if(x===H){try{sessionStorage.setItem(K,H)}catch(e){}o.remove();d.style.overflow=""}else{document.getElementById("ge").textContent="الرمز غير صحيح";document.getElementById("gc").select()}})});})();</script>
 <title>واصل هب</title>
 <meta name="robots" content="noindex, nofollow">
 <style>.sapskin{font-family:"72","72full",Arial,Helvetica,sans-serif;background:#f5f6f7;border:1px solid #d9d9d9;border-radius:10px;overflow:hidden;color:#1d2d3e}
